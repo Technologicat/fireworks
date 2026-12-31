@@ -453,8 +453,11 @@ const sy = (y) => groundY - y * scale;
 // segments that dim towards the tail.
 function drawParticle(color, x0, y0, vx, vy, k, tau, size, alpha, streak) {
     if (alpha <= 0.01) return;
+    // `position` returns its shared `out`, which the streak's calls below overwrite: the head's screen
+    // position is taken now, or the glow lands on the far end of the streak.
     const p = position(x0, y0, vx, vy, k, tau);
-    let hx = sx(p.x), hy = sy(p.y);
+    const headX = sx(p.x), headY = sy(p.y);
+    let hx = headX, hy = headY;
     const head = Math.min(1, alpha);
     if (streak > 0) {
         ctx.strokeStyle = RGB[color];
@@ -471,7 +474,7 @@ function drawParticle(color, x0, y0, vx, vy, k, tau, size, alpha, streak) {
     }
     const px = Math.max(1.5 * dpr, size * scale);
     ctx.globalAlpha = head;
-    ctx.drawImage(sprites[color], sx(p.x) - px / 2, sy(p.y) - px / 2, px, px);
+    ctx.drawImage(sprites[color], headX - px / 2, headY - px / 2, px, px);
 }
 
 function drawShell(s, now) {
