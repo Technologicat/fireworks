@@ -6,11 +6,29 @@ Open it on two machines and they show the same bursts at the same moment. The sh
 
 ## Running it
 
+The page is the two files in `site/`, and any static web server will do. Python's, once:
+
 ```bash
-python3 -m http.server 1231 --directory .
+python3 -m http.server 1231 --directory site
 ```
 
 Then open `http://<host>:1231/`. Click once to start: browsers let a page make sound only after a click.
+
+**As a service**, on a Linux machine with systemd, so that it is there at boot and can be switched on and off
+for the occasion:
+
+```bash
+./service.sh install      # write the service, enable it at boot and start it
+./service.sh disable      # stop it, and leave it stopped at boot
+./service.sh enable       # start it, and start it at boot again
+./service.sh status       # is it running
+./service.sh logs [-f]    # its log (-f keeps following it)
+./service.sh uninstall    # stop, disable and remove the service
+```
+
+It serves `site/` from the checkout it was installed from, on port 1231 (`FIREWORKS_PORT=8080 ./service.sh
+install` for another), to the whole network. A user service runs only while its user is logged in unless
+lingering is on, which a headless server wants once: `loginctl enable-linger "$USER"`.
 
 ## The show
 
