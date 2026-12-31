@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fireworks</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎆</text></svg>">
+<style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #020309; color: #dfe6ff;
+                 font-family: system-ui, sans-serif; }
+    canvas { display: block; width: 100vw; height: 100vh; }
+
+    #eta { position: fixed; top: 14px; right: 18px; font-size: 15px; opacity: 0.55;
+           font-variant-numeric: tabular-nums; }
+    #count { position: fixed; top: 9vh; left: 0; right: 0; text-align: center; pointer-events: none;
+             font-variant-numeric: tabular-nums; font-weight: 700; text-shadow: 0 0 24px rgba(160,180,255,0.6); }
+    #count.far { font-size: 7vh; opacity: 0.5; }
+    #count.near { font-size: 22vh; opacity: 0.9; }
+    #greeting { position: fixed; top: 8vh; left: 0; right: 0; text-align: center; pointer-events: none;
+                opacity: 0; transition: opacity 2s; text-shadow: 0 0 30px rgba(255,210,140,0.8); }
+    #greeting.on { opacity: 1; }
+    #greeting .fi { font-size: 9vh; font-weight: 700; }
+    #greeting .en { font-size: 4vh; opacity: 0.8; }
+
+    #panel { position: fixed; left: 14px; bottom: 14px; padding: 10px 14px; border-radius: 10px;
+             background: rgba(10,14,30,0.75); display: flex; gap: 10px; align-items: center;
+             flex-wrap: wrap; font-size: 14px; transition: opacity 0.6s; }
+    #panel input, #panel button { font: inherit; color: inherit; background: rgba(255,255,255,0.08);
+             border: 1px solid rgba(255,255,255,0.2); border-radius: 6px; padding: 4px 8px; }
+    #panel button { cursor: pointer; }
+    #panel .hint { opacity: 0.6; font-size: 12px; flex-basis: 100%; }
+    body.idle #panel, body.idle #eta { opacity: 0; }
+    body.idle { cursor: none; }
+
+    #start { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center;
+             justify-content: center; background: rgba(2,3,9,0.55); cursor: pointer; transition: opacity 0.8s; }
+    #start.gone { opacity: 0; pointer-events: none; }
+    #start .big { font-size: 6vh; font-weight: 700; }
+    #start .small { margin-top: 1em; opacity: 0.7; }
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<div id="eta"></div>
+<div id="count"></div>
+<div id="greeting"><div class="fi">Hyvää uutta vuotta!</div><div class="en">Happy New Year!</div></div>
+
+<div id="panel">
+    <label>Show time <input id="at" type="time" value="00:00"></label>
+    <button id="sound">Sound: on</button>
+    <button id="full">Fullscreen</button>
+    <div class="hint">Screens showing the same address show the same fireworks. Keys: F fullscreen, M sound.</div>
+</div>
+
+<div id="start">
+    <div class="big">Click to start</div>
+    <div class="small">The browser lets a page make sound only after a click.</div>
+</div>
+
+<script src="fireworks.js"></script>
+</body>
+</html>
